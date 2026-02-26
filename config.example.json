@@ -1,0 +1,50 @@
+{
+  "general": {
+    "animation_duration_ms": 150,
+    "animation_style": "none",
+    "log_level": "info"
+  },
+  "scratchpads": {
+    "terminal": {
+      "command": "wezterm-gui.exe",
+      "args": ["start", "--class", "scratchpad-terminal"],
+      "match": {
+        "kind": "class",
+        "value": "org.wezfurlong.wezterm",
+        "strategy": "equals"
+      },
+      "position": {
+        "x": "5%",
+        "y": "5%",
+        "width": "90%",
+        "height": "45%",
+        "monitor": "active"
+      },
+      "animation": {
+        "style": "slide_down",
+        "duration_ms": 150
+      },
+      "always_on_top": true
+    },
+    "file_manager": {
+      "command": "explorer.exe",
+      "match": {
+        "kind": "class",
+        "value": "CabinetWClass",
+        "strategy": "equals"
+      },
+      "position": {
+        "x": "center",
+        "y": "center",
+        "width": "60%",
+        "height": "70%",
+        "monitor": "active"
+      },
+      "animation": {
+        "style": "fade",
+        "duration_ms": 200
+      },
+      "always_on_top": true
+    }
+  }
+}
