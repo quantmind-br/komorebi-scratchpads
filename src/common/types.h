@@ -78,7 +78,7 @@ struct ScratchpadConfig {
     MatchSpec match;
     PositionSpec position;
     AnimationSpec animation;
-    bool always_on_top = true;
+    bool always_on_top = false;
 };
 
 // Scratchpad runtime state

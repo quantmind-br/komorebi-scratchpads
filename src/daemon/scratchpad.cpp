@@ -43,13 +43,7 @@ void Scratchpad::toggle() {
             break;
 
         case ScratchpadState::Visible:
-            // If visible but not focused, focus it. If focused, hide it.
-            if (GetForegroundWindow() != m_hwnd) {
-                log::info("[" + m_config.name + "] Focusing existing visible window");
-                SetForegroundWindowEx(m_hwnd);
-            } else {
-                hide();
-            }
+            hide();
             break;
 
         case ScratchpadState::Launching:
@@ -76,8 +70,9 @@ void Scratchpad::show() {
         ShowWindow(m_hwnd, SW_RESTORE);
     }
 
-    // Set topmost
-    HWND insertAfter = m_config.always_on_top ? HWND_TOPMOST : HWND_TOP;
+    // Z-order: TOPMOST keeps the window above everything; NOTOPMOST
+    // explicitly strips WS_EX_TOPMOST so other windows can overlap.
+    HWND insertAfter = m_config.always_on_top ? HWND_TOPMOST : HWND_NOTOPMOST;
 
     // Apply animation or just position
     if (m_config.animation.style != AnimationStyle::None) {
