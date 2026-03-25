@@ -1,0 +1,11 @@
+{"t":0,"agent":"system","event":"keyword_detected","keyword":"team"}
+{"t":0,"agent":"system","event":"mode_change","mode_from":"none","mode_to":"team"}
+{"t":0,"agent":"a09a278","agent_type":"explore","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a09a278","agent_type":"explore","event":"agent_stop","success":true,"duration_ms":28134}
+{"t":0,"agent":"a0c49ae","agent_type":"unknown","event":"agent_stop","success":true}
+{"t":0,"agent":"system","event":"skill_invoked","skill_name":"oh-my-claudecode:cancel"}
+{"t":0,"agent":"ac43e9f","agent_type":"unknown","event":"agent_stop","success":true}
+{"t":0,"agent":"a9d3f8c","agent_type":"unknown","event":"agent_stop","success":true}
+{"t":0,"agent":"a07d01c","agent_type":"unknown","event":"agent_stop","success":true}
+{"t":0,"agent":"a4b9500","agent_type":"unknown","event":"agent_stop","success":true}
+{"t":0,"agent":"ab8f2ed","agent_type":"unknown","event":"agent_stop","success":true}

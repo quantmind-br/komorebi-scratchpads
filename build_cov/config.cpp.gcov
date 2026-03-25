@@ -1,0 +1,123 @@
+        -:    0:Source:C:/Users/diogo/dev/komorebi-scratchpads/src/daemon/config.cpp
+        -:    0:Graph:CMakeFiles/kspad_tests.dir/src/daemon/config.cpp.gcno
+        -:    0:Data:CMakeFiles/kspad_tests.dir/src/daemon/config.cpp.gcda
+        -:    0:Runs:1
+        -:    1:#include "config.h"
+        -:    2:#include "common/logging.h"
+        -:    3:#include "common/json.hpp"
+        -:    4:#include <fstream>
+        -:    5:#include <sstream>
+        -:    6:
+        -:    7:namespace kspad {
+        -:    8:
+        8:    9:static AnimationStyle ParseAnimationStyle(const std::string& s) {
+        8:   10:    if (s == "slide_down")  return AnimationStyle::SlideDown;
+        6:   11:    if (s == "slide_up")    return AnimationStyle::SlideUp;
+        5:   12:    if (s == "slide_left")  return AnimationStyle::SlideLeft;
+        4:   13:    if (s == "slide_right") return AnimationStyle::SlideRight;
+        3:   14:    if (s == "fade")        return AnimationStyle::Fade;
+        1:   15:    return AnimationStyle::None;
+        -:   16:}
+        -:   17:
+       11:   18:static MatchKind ParseMatchKind(const std::string& s) {
+       11:   19:    if (s == "class") return MatchKind::Class;
+       10:   20:    if (s == "title") return MatchKind::Title;
+        6:   21:    if (s == "exe")   return MatchKind::Exe;
+    #####:   22:    return MatchKind::Class;
+        -:   23:}
+        -:   24:
+        4:   25:static MatchStrategy ParseMatchStrategy(const std::string& s) {
+        4:   26:    if (s == "equals")     return MatchStrategy::Equals;
+        2:   27:    if (s == "contains")   return MatchStrategy::Contains;
+        1:   28:    if (s == "startswith") return MatchStrategy::StartsWith;
+    #####:   29:    return MatchStrategy::Equals;
+        -:   30:}
+        -:   31:
+        1:   32:std::string GetDefaultConfigPath() {
+        1:   33:    const char* userprofile = getenv("USERPROFILE");
+       1*:   34:    if (!userprofile) return {};
+        2:   35:    return std::string(userprofile) + "\\.config\\kspad\\config.json";
+        -:   36:}
+        -:   37:
+        6:   38:bool LoadConfig(const std::string& path, AppConfig& out) {
+        6:   39:    std::ifstream file(path);
+        6:   40:    if (!file.is_open()) {
+        1:   41:        log::error("Cannot open config file: " + path);
+        1:   42:        return false;
+        -:   43:    }
+        -:   44:
+        5:   45:    std::stringstream ss;
+        5:   46:    ss << file.rdbuf();
+        -:   47:
+        -:   48:    try {
+        7:   49:        auto j = nlohmann::json::parse(ss.str());
+        -:   50:
+        -:   51:        // Parse general settings
+        4:   52:        if (j.contains("general")) {
+        1:   53:            auto& gen = j["general"];
+        1:   54:            if (gen.contains("animation_duration_ms"))
+        1:   55:                out.animation_duration_ms = gen["animation_duration_ms"].get<int>();
+        1:   56:            if (gen.contains("animation_style"))
+        1:   57:                out.animation_style = ParseAnimationStyle(gen["animation_style"].get<std::string>());
+        1:   58:            if (gen.contains("log_level"))
+        1:   59:                out.log_level = gen["log_level"].get<std::string>();
+        -:   60:        }
+        -:   61:
+        -:   62:        // Parse scratchpads
+        4:   63:        if (j.contains("scratchpads")) {
+       15:   64:            for (auto& [name, sp] : j["scratchpads"].items()) {
+       11:   65:                ScratchpadConfig cfg;
+       11:   66:                cfg.name = name;
+        -:   67:
+       11:   68:                cfg.command = sp.at("command").get<std::string>();
+        -:   69:
+       11:   70:                if (sp.contains("args")) {
+        2:   71:                    for (auto& arg : sp["args"]) {
+        1:   72:                        cfg.args.push_back(arg.get<std::string>());
+        -:   73:                    }
+        -:   74:                }
+        -:   75:
+        -:   76:                // Match
+       11:   77:                auto& match = sp.at("match");
+       11:   78:                cfg.match.kind = ParseMatchKind(match.at("kind").get<std::string>());
+       11:   79:                cfg.match.value = match.at("value").get<std::string>();
+       11:   80:                if (match.contains("strategy"))
+        4:   81:                    cfg.match.strategy = ParseMatchStrategy(match["strategy"].get<std::string>());
+        -:   82:
+        -:   83:                // Position
+       11:   84:                if (sp.contains("position")) {
+        1:   85:                    auto& pos = sp["position"];
+        1:   86:                    if (pos.contains("x"))       cfg.position.x = pos["x"].get<std::string>();
+        1:   87:                    if (pos.contains("y"))       cfg.position.y = pos["y"].get<std::string>();
+        1:   88:                    if (pos.contains("width"))   cfg.position.width = pos["width"].get<std::string>();
+        1:   89:                    if (pos.contains("height"))  cfg.position.height = pos["height"].get<std::string>();
+        1:   90:                    if (pos.contains("monitor")) cfg.position.monitor = pos["monitor"].get<std::string>();
+        -:   91:                }
+        -:   92:
+        -:   93:                // Animation (per-scratchpad overrides global)
+       11:   94:                cfg.animation.duration_ms = out.animation_duration_ms;
+       11:   95:                cfg.animation.style = out.animation_style;
+       11:   96:                if (sp.contains("animation")) {
+        7:   97:                    auto& anim = sp["animation"];
+        7:   98:                    if (anim.contains("style"))
+        7:   99:                        cfg.animation.style = ParseAnimationStyle(anim["style"].get<std::string>());
+        7:  100:                    if (anim.contains("duration_ms"))
+        1:  101:                        cfg.animation.duration_ms = anim["duration_ms"].get<int>();
+        -:  102:                }
+        -:  103:
+        -:  104:                // Always on top
+       11:  105:                if (sp.contains("always_on_top"))
+        1:  106:                    cfg.always_on_top = sp["always_on_top"].get<bool>();
+        -:  107:
+       11:  108:                out.scratchpads[name] = std::move(cfg);
+       15:  109:            }
+        -:  110:        }
+        -:  111:
+        4:  112:        return true;
+        5:  113:    } catch (const std::exception& e) {
+        1:  114:        log::error("Failed to parse config: " + std::string(e.what()));
+        1:  115:        return false;
+        1:  116:    }
+        6:  117:}
+        -:  118:
+        -:  119:} // namespace kspad

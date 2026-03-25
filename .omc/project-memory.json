@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1774014627571,
+  "projectRoot": "C:\\Users\\diogo\\dev\\komorebi-scratchpads",
+  "techStack": {
+    "languages": [
+      {
+        "name": "C/C++",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "CMakeLists.txt",
+          "Makefile"
+        ]
+      }
+    ],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "make build",
+    "testCommand": "make test",
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "src",
+      "tests"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "build": {
+      "path": "build",
+      "purpose": "Build output",
+      "fileCount": 10,
+      "lastAccessed": 1774014627557,
+      "keyFiles": [
+        "CMakeCache.txt",
+        "cmake_install.cmake",
+        "compile_commands.json",
+        "CTestTestfile.cmake",
+        "DartConfiguration.tcl"
+      ]
+    },
+    "build_cov": {
+      "path": "build_cov",
+      "purpose": null,
+      "fileCount": 47,
+      "lastAccessed": 1774014627557,
+      "keyFiles": [
+        "aligned_buffer.h.gcov",
+        "allocator.h.gcov",
+        "alloc_traits.h.gcov",
+        "array.gcov",
+        "basic_string.h.gcov"
+      ]
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 0,
+      "lastAccessed": 1774014627558,
+      "keyFiles": []
+    },
+    "tests": {
+      "path": "tests",
+      "purpose": "Test files",
+      "fileCount": 1,
+      "lastAccessed": 1774014627558,
+      "keyFiles": [
+        "test_config.cpp"
+      ]
+    }
+  },
+  "hotPaths": [],
+  "userDirectives": []
+}

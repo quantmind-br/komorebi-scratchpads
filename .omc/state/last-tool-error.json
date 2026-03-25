@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"powershell.exe -Command \\\"\\\\$p = [Environment]::GetEnvironmentVariable('Path','User'); if (\\\\$p -notlike '*\\\\.local\\\\bin*') { [Environment]::SetEnvironmentVariable('Path', \\\\\\\"\\\\$p;C:\\\\Use...",
+  "error": "Exit code 1\nNo C:\\Users\\diogo\\Documents\\PowerShell\\Microsoft.PowerShell_profile.ps1:220 caractere:45\r\n+     $novoUserPath = $userPath.EndsWith(\";\") ? \"$userPath$CaminhoAbsol ...\r\n+                                             ~\r\nToken '?' inesperado na express�o ou instru��o.\r\n    + CategoryInfo          : ParserError: (:) [], ParseException\r\n    + FullyQualifiedErrorId : UnexpectedToken\r\n \r\n\\ : O termo '\\' n�o � reconhecido como nome de cmdlet, fun��o, arquivo de script ou programa oper�vel. Ver...",
+  "timestamp": "2026-03-18T19:52:35.750Z",
+  "retry_count": 2
+}
